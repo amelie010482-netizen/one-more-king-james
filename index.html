@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ONE MORE KING JAMES｜2027 NBA 美國追星之旅</title>
+<meta name="description" content="2027 年 1–4 月赴美看 LeBron James（費城 76 人）現場比賽：機票比價、推薦行程、賽程日曆、追球地圖與旅費試算。">
+<meta property="og:title" content="ONE MORE KING JAMES.｜2027 NBA 美國追星之旅">
+<meta property="og:description" content="11 組行程・48 場 LeBron 比賽・機票球票住宿一次比完，每人旅費試算。">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0B0812">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23FDB927'/%3E%3Cpath d='M2 32h60M32 2v60M12 10c12 10 12 34 0 44M52 10c-12 10-12 34 0 44' stroke='%23552583' stroke-width='4' fill='none'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<a class="skip" href="#rank">跳到推薦行程</a>
+
+<header class="topbar" id="top">
+  <a class="brand" href="#top" aria-label="回到頂端">
+    <svg viewBox="0 0 64 64" width="28" height="28" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="var(--gold)"/><path d="M3 32h58M32 3v58M13 11c11 10 11 32 0 42M51 11c-11 10-11 32 0 42" stroke="var(--purple-d)" stroke-width="4" fill="none"/></svg>
+    <span>KING JAMES 2027</span>
+  </a>
+  <nav class="nav" aria-label="主選單">
+    <a href="#overview">總覽</a><a href="#rank">行程排行</a><a href="#fares">機票比價</a><a href="#calendar">賽程日曆</a><a href="#map">路線地圖</a><a href="#calc">旅費試算</a><a href="#buy">購買入口</a><a href="#risk">風險</a>
+  </nav>
+</header>
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-bg" aria-hidden="true">
+    <svg class="court" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="20" y="20" width="760" height="460"/><line x1="400" y1="20" x2="400" y2="480"/><circle cx="400" cy="250" r="70"/><circle cx="400" cy="250" r="22"/><rect x="20" y="175" width="190" height="150"/><rect x="590" y="175" width="190" height="150"/><path d="M20 60 H100 A210 210 0 0 1 100 440 H20"/><path d="M780 60 H700 A210 210 0 0 0 700 440 H780"/></g></svg>
+    <div class="glow g1"></div><div class="glow g2"></div>
+  </div>
+  <div class="hero-inner">
+    <p class="kicker"><span class="dot"></span>2027 NBA 例行賽・1 月–4 月</p>
+    <h1 id="hero-title" class="display">ONE MORE<br><span class="gold-text">KING JAMES.</span></h1>
+    <p class="hero-sub">2027 NBA 美國追星之旅</p>
+    <p class="hero-lead">LeBron 生涯第 24 季，換上 <b>費城 76 人</b> 23 號球衣。42 歲、背傷剛好轉、合約第二年是球員選擇權──這可能是最後幾次能親眼看到國王的機會。</p>
+    <div class="hero-cta">
+      <a class="btn btn-gold" href="#rank">看推薦行程</a>
+      <a class="btn btn-ghost" href="#calc">算我的旅費</a>
+    </div>
+    <div class="ball-wrap" aria-hidden="true"><svg class="ball" viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" fill="url(#bg)"/><defs><radialGradient id="bg" cx="35%" cy="30%"><stop offset="0" stop-color="#FFD46B"/><stop offset="1" stop-color="#C77D12"/></radialGradient></defs><g fill="none" stroke="#3A1F05" stroke-width="2.6"><path d="M3 50h94M50 3v94"/><path d="M18 14c16 14 16 58 0 72M82 14c-16 14-16 58 0 72"/></g></svg></div>
+  </div>
+</section>
+
+<main>
+  <!-- 總覽 -->
+  <section id="overview" class="sec">
+    <div class="sec-head"><p class="eyebrow">OVERVIEW</p><h2>最低價格總覽</h2><p class="muted" id="updated"></p></div>
+    <div class="kpis" id="kpis"></div>
+    <div class="note-card">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1 15h-2v-6h2v6Zm0-8h-2V7h2v2Z"/></svg>
+      <div>
+        <b>先看這段：價格怎麼來的</b>
+        <p>機票是 KAYAK 航線頁 2026/12/2–12/4 的真實搜尋結果（美元），標「<span class="pill exact">日期吻合</span>」的是同一組日期的實際報價；標「<span class="pill typ">參考價</span>」的是該航線典型低價，<b>日期要自己再按連結查一次</b>。球票是 Vivid Seats／TickPick 二手市場「最低起價」（通常是最高層座位）。住宿與國內段有查到就用查到的，查不到的標「<span class="pill est">暫估</span>」。所有金額以新台幣顯示，匯率可在試算器調整。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 排行榜 -->
+  <section id="rank" class="sec">
+    <div class="sec-head"><p class="eyebrow">ITINERARIES</p><h2>推薦行程排行榜</h2><p class="muted">每組都能看至少兩場 LeBron。點卡片看每日安排與購買連結。</p></div>
+    <div class="filters" role="group" aria-label="行程篩選">
+      <div class="seg" role="radiogroup" aria-label="航班類型">
+        <button class="seg-btn on" data-stop="all" role="radio" aria-checked="true">全部</button>
+        <button class="seg-btn" data-stop="direct" role="radio" aria-checked="false">直飛</button>
+        <button class="seg-btn" data-stop="transfer" role="radio" aria-checked="false">轉機</button>
+      </div>
+      <label class="range"><span>旅遊天數 <b id="daysOut"></b></span><input type="range" id="days" min="5" max="21" step="1" value="21" aria-describedby="daysOut"></label>
+      <label class="range"><span>機票預算上限 <b id="budgetOut"></b></span><input type="range" id="budget" min="22000" max="40000" step="1000" value="40000" aria-describedby="budgetOut"></label>
+      <label class="select"><span>排序</span>
+        <select id="sort">
+          <option value="flight">機票價格（低→高）</option>
+          <option value="total">每人總旅費（低→高）</option>
+          <option value="pergame">每場平均成本（低→高）</option>
+          <option value="games">可看場數（多→少）</option>
+        </select>
+      </label>
+    </div>
+    <p class="count" id="count" aria-live="polite"></p>
+    <ol class="cards" id="cards"></ol>
+  </section>
+
+  <!-- 機票比較 -->
+  <section id="fares" class="sec">
+    <div class="sec-head"><p class="eyebrow">FLIGHTS</p><h2>台北出發機票比較</h2><p class="muted">經濟艙來回・KAYAK 航線頁（2026/12/2–12/4 更新）。可不同城市進出，國內段另計。</p></div>
+    <div class="table-wrap"><table class="fare-table" id="fareTable"></table></div>
+    <p class="small muted">直飛：長榮／華航／星宇／聯合飛舊金山、洛杉磯、西雅圖；長榮、華航飛紐約 JFK。費城、波士頓、邁阿密沒有直飛。轉機可經首爾、東京、香港、馬尼拉或美國西岸。</p>
+  </section>
+
+  <!-- 日曆 -->
+  <section id="calendar" class="sec">
+    <div class="sec-head"><p class="eyebrow">SCHEDULE</p><h2>LeBron 賽程日曆</h2><p class="muted">76 人 2027/1/1–4/11 共 48 場例行賽。點日期看美國當地時間、台灣時間與票價。</p></div>
+    <div class="legend"><span><i class="lg home"></i>76 人主場（費城）</span><span><i class="lg away"></i>客場</span><span><i class="lg b2b"></i>背靠背（連兩天出賽）</span></div>
+    <div class="months" id="months"></div>
+    <div class="game-detail" id="gameDetail" aria-live="polite"></div>
+    <details class="all-games"><summary>展開完整 48 場清單</summary><div class="table-wrap"><table class="games-table" id="gamesTable"></table></div></details>
+  </section>
+
+  <!-- 地圖 -->
+  <section id="map" class="sec">
+    <div class="sec-head"><p class="eyebrow">ROUTE MAP</p><h2>美國跨城市追球路線</h2><p class="muted">選一組行程，看它在美國怎麼移動。金色＝76 人主場，紫色＝客場球館。</p></div>
+    <div class="chips" id="mapChips" role="tablist" aria-label="選擇行程路線"></div>
+    <div id="leaflet" class="mapbox" role="img" aria-label="美國追球路線地圖"></div>
+    <p class="small muted" id="mapCaption"></p>
+  </section>
+
+  <!-- 試算器 -->
+  <section id="calc" class="sec">
+    <div class="sec-head"><p class="eyebrow">BUDGET</p><h2>旅費試算器</h2><p class="muted">選行程會自動帶入查到的價格，每一格都可以自己改。</p></div>
+    <div class="calc">
+      <form class="calc-form" id="calcForm" onsubmit="return false">
+        <label class="full"><span>行程</span><select id="cItin"></select></label>
+        <label><span>來回機票（每人，NT$）</span><input type="number" inputmode="numeric" id="cFlight" min="0" step="100"></label>
+        <label><span>住宿總晚數</span><input type="number" inputmode="numeric" id="cNights" min="0" step="1"></label>
+        <label><span>平均房價（每晚整間，NT$）</span><input type="number" inputmode="numeric" id="cRoom" min="0" step="100"></label>
+        <label><span>幾人同住一間</span><select id="cShare"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+        <label><span>看幾場</span><input type="number" inputmode="numeric" id="cGames" min="0" step="1"></label>
+        <label><span>座位等級</span><select id="cSeat"><option value="1">最便宜（高層）×1</option><option value="2">中層 ×2（粗估）</option><option value="4">下層好位 ×4（粗估）</option></select></label>
+        <label><span>球票總額（起價合計，NT$）</span><input type="number" inputmode="numeric" id="cTickets" min="0" step="100"></label>
+        <label><span>跨城交通（每人，NT$）</span><input type="number" inputmode="numeric" id="cTransport" min="0" step="100"></label>
+        <label><span>餐費（每人每天，NT$）</span><input type="number" inputmode="numeric" id="cMeal" min="0" step="100"></label>
+        <label><span>市區交通（每人每天，NT$）</span><input type="number" inputmode="numeric" id="cLocal" min="0" step="50"></label>
+        <label><span>天數</span><input type="number" inputmode="numeric" id="cDays" min="1" step="1"></label>
+        <label><span>匯率（1 USD = ? TWD）</span><input type="number" inputmode="decimal" id="cRate" min="20" max="45" step="0.1"></label>
+      </form>
+      <div class="calc-out" aria-live="polite">
+        <p class="eyebrow">每人預估總旅費</p>
+        <p class="total" id="cTotal">—</p>
+        <ul class="breakdown" id="cBreak"></ul>
+        <p class="small muted">餐費預設每人每天 US$45、市區交通 US$20、座位倍數皆為粗估，請依個人習慣調整。未含簽證（ESTA）、旅遊保險、小費與購物。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 購買 -->
+  <section id="buy" class="sec">
+    <div class="sec-head"><p class="eyebrow">BOOKING</p><h2>機票與球票購買入口</h2></div>
+    <div class="buy-grid">
+      <div class="buy-card"><h3>機票比價</h3>
+        <a class="link-row" href="https://www.google.com/travel/flights?hl=zh-TW&curr=TWD" target="_blank" rel="noopener">Google Flights（可設新台幣、看價格日曆）</a>
+        <a class="link-row" href="https://www.skyscanner.com.tw/" target="_blank" rel="noopener">Skyscanner 台灣</a>
+        <a class="link-row" href="https://www.kayak.com/flights" target="_blank" rel="noopener">KAYAK（本站價格來源）</a>
+        <a class="link-row" href="https://www.evaair.com/zh-tw/" target="_blank" rel="noopener">長榮航空官網</a>
+        <a class="link-row" href="https://www.china-airlines.com/tw/zh" target="_blank" rel="noopener">中華航空官網</a>
+        <a class="link-row" href="https://www.starlux-airlines.com/zh-TW" target="_blank" rel="noopener">星宇航空官網</a>
+      </div>
+      <div class="buy-card"><h3>球票</h3>
+        <a class="link-row" href="https://www.nba.com/sixers/tickets" target="_blank" rel="noopener">76 人官方購票（主場）</a>
+        <a class="link-row" href="https://www.ticketmaster.com/search?q=philadelphia%2076ers" target="_blank" rel="noopener">Ticketmaster（NBA 官方合作）</a>
+        <a class="link-row" href="https://www.vividseats.com/philadelphia-76ers-tickets--sports-nba-basketball/performer/668" target="_blank" rel="noopener">Vivid Seats（二手）</a>
+        <a class="link-row" href="https://www.tickpick.com/blog/philadelphia-76ers-schedule/" target="_blank" rel="noopener">TickPick（二手・無手續費標價）</a>
+        <p class="small muted">客場票請到對手球隊官網購買（每場連結在行程卡片與日曆裡）。</p>
+      </div>
+      <div class="buy-card"><h3>入境與移動</h3>
+        <a class="link-row" href="https://esta.cbp.dhs.gov/" target="_blank" rel="noopener">美國 ESTA 官方申請（台灣護照免簽需先申請）</a>
+        <a class="link-row" href="https://www.amtrak.com/" target="_blank" rel="noopener">Amtrak 美國國鐵（紐約／費城／波士頓／華府）</a>
+        <a class="link-row" href="https://www.wanderu.com/" target="_blank" rel="noopener">Wanderu 火車巴士比價</a>
+        <p class="small muted">若行程含多倫多（加拿大）客場，台灣護照需另辦 eTA。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 風險 -->
+  <section id="risk" class="sec">
+    <div class="sec-head"><p class="eyebrow">RISK</p><h2>出發前一定要知道的風險</h2></div>
+    <div class="risk-grid">
+      <article class="risk high"><h3>背傷・剛缺賽過</h3><p>2026/12/2 對金塊因下背／坐骨神經問題休兵，12/3 已解禁。42 歲球員背傷容易反覆，出發前一週每天看 76 人傷兵報告。</p></article>
+      <article class="risk high"><h3>背靠背會輪休</h3><p>連兩天出賽（日曆上有標）老將常休其中一場。行程卡片會提醒；盡量讓兩場不是背靠背，或兩場都買。</p></article>
+      <article class="risk mid"><h3>季末保留體力</h3><p>4 月（尤其最後一場 4/11）球隊若已鎖定季後賽排名，主力可能大量輪休。1–3 月比較保險。</p></article>
+      <article class="risk mid"><h3>退休與交易</h3><p>合約只有 2 年且第二年是球員選擇權，外界一直在猜退休時間。交易截止日（通常 2 月初）前也可能有異動，球票盡量買可轉售的平台。</p></article>
+      <article class="risk low"><h3>價格一直在變</h3><p>機票與二手球票每天變，本站是 2026/12/4 的快照。看到合適的價格就先訂可免費取消的住宿，機票用價格追蹤。</p></article>
+      <article class="risk low"><h3>時區與跨日</h3><p>美國東岸比台灣慢 13 小時（3/14 起夏令時間慢 12 小時）。日曆與卡片同時列出美國當地與台灣時間。</p></article>
+    </div>
+  </section>
+
+  <!-- 來源 -->
+  <section id="sources" class="sec">
+    <div class="sec-head"><p class="eyebrow">SOURCES</p><h2>資料來源與更新時間</h2><p class="muted" id="updated2"></p></div>
+    <ul class="sources" id="sourceList"></ul>
+    <p class="small muted">本站為團友行程討論用的非官方整理頁，與 NBA、費城 76 人及 LeBron James 無任何關聯。網站上的圖形全部是自繪向量圖，沒有使用任何球員照片或球隊商標。</p>
+  </section>
+</main>
+
+<footer class="foot"><p>ONE MORE KING JAMES. ・ 2027 NBA 美國追星之旅</p><a href="#top" class="btn btn-ghost sm">回到頂端</a></footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script src="data.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>
